@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Not in search results yet. Delete this line on launch day. -->
+<meta name="robots" content="noindex">
+<title>Pssto</title>
+<meta name="description" content="A free app with scholarships, competitions, internships and courses, and a plan to finish them.">
+<link rel="icon" href="img/icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="hero" id="top"><div class="wrap">
+<header class="top"><a class="name" href="#top">Pssto</a><nav><a href="#how">How it works</a><a href="privacy.html">Privacy</a></nav></header>
+<main class="stage">
+<div>
+<h1>Things to apply for, before they close</h1>
+<p class="say">Pssto is a free app with scholarships, competitions, internships, volunteering and courses for young people, and a plan to finish the ones you pick.</p>
+<p class="soon">Coming to Android</p>
+</div>
+<div class="pair"><img class="psst" src="img/psst_happy.webp" alt="Psst, a happy red rabbit with small antlers" width="573" height="760"><img class="presto" src="img/presto.webp" alt="Presto, a serious red bird with a bow tie" width="286" height="420"></div>
+</main></div></div>
+
+<section class="way" id="how"><div class="wrap">
+<h2>From “oh, nice” to “I sent it”</h2>
+<div class="cols">
+<div class="path"><svg aria-hidden="true"></svg><img class="walker" src="img/psst_happy.webp" alt="">
+<ol>
+<li><div><h3>Find</h3><p>Pick a field you like, or search for a word like physics or Paris.</p></div></li>
+<li><div><h3>Check</h3><p>See who can apply, what it costs, and what to be careful about.</p></div></li>
+<li><div><h3>Save</h3><p>It goes to your plan and turns into a short list of steps with dates.</p></div></li>
+<li><div><h3>Prepare</h3><p>Do one step at a time. We remind you before it closes.</p></div></li>
+<li><div><h3>Apply</h3><p>Send it on their official page. Then keep track of the interview and the answer.</p></div></li>
+</ol></div>
+<div class="phone"><img src="img/route.webp" alt="The app: a route with the stops Sent, Language score, Interview and Answer" loading="lazy"></div>
+</div></div></section>
+
+<section class="two"><div class="wrap">
+<h2>Pick who reminds you</h2>
+<div class="cols">
+<div class="one"><img src="img/psst_happy.webp" alt=""><div><h3>Psst</h3><p>Kind, and excited about everything you do.</p><q>It's okay! Let's do it on Thursday.</q></div></div>
+<div class="one"><img src="img/presto.webp" alt=""><div><h3>Presto</h3><p>Strict, but really wants you to win.</p><q>You skipped it. Thursday, then. I wrote it down.</q></div></div>
+</div></div></section>
+
+<section class="know"><div class="wrap"><dl>
+<div><dt>It is free</dt><dd>You don't pay for Pssto, and nobody pays us to be on the list.</dd></div>
+<div><dt>You don't need an account</dt><dd>An account only keeps your plan safe when you change phones. You can use your email or Google. It is for people who are 16 or older.</dd></div>
+<div><dt>You apply on their page</dt><dd>We only share official links. Dates can change after we looked, so always check their page too.</dd></div>
+<div><dt>Know something good?</dt><dd>Send us the official link at <a href="mailto:heypssto@gmail.com">heypssto@gmail.com</a>. We check it before it goes in.</dd></div>
+</dl></div></section>
+<script>
+(function(){
+  var box=document.querySelector('.path'),svg=box.querySelector('svg'),hero=box.querySelector('.walker');
+  var still=matchMedia('(prefers-reduced-motion: reduce)');
+  var NS='http://www.w3.org/2000/svg',red,len,row;
+  function add(tag,a){var n=document.createElementNS(NS,tag);for(var k in a)n.setAttribute(k,a[k]);svg.appendChild(n);return n}
+  function draw(){
+    svg.textContent='';
+    var items=box.querySelectorAll('li'),wide=svg.clientWidth;row=items[0].offsetHeight;
+    var pts=[].map.call(items,function(_,i){return [i%2?wide*.72:wide*.28,80+i*row]});
+    svg.setAttribute('viewBox','0 0 '+wide+' 900');
+    var d='M'+pts[0];
+    for(var i=1;i<pts.length;i++){var m=(pts[i-1][1]+pts[i][1])/2;d+='C'+pts[i-1][0]+' '+m+' '+pts[i][0]+' '+m+' '+pts[i]}
+    add('path',{d:d,fill:'none',stroke:'#8A7C83','stroke-width':3,'stroke-dasharray':'6 10','stroke-linecap':'round'});
+    red=add('path',{d:d,fill:'none',stroke:'#FF463C','stroke-width':6,'stroke-linecap':'round'});
+    len=red.getTotalLength();red.style.strokeDasharray=len;
+    pts.forEach(function(p){add('circle',{cx:p[0],cy:p[1],r:13,fill:'#fff',stroke:'#17110F','stroke-width':3})});
+    walk();
+  }
+  function walk(){
+    var r=box.getBoundingClientRect();
+    var part=still.matches?1:Math.min(1,Math.max(0,(innerHeight*.55-r.top-80)/(row*4)));
+    red.style.strokeDashoffset=len*(1-part);
+    var p=red.getPointAtLength(len*part);
+    hero.style.transform='translate('+(p.x-hero.offsetWidth/2)+'px,'+(p.y-hero.offsetHeight-6)+'px)';
+    svg.querySelectorAll('circle').forEach(function(c){c.setAttribute('fill',+c.getAttribute('cy')<=p.y+2?'#FF463C':'#fff')});
+  }
+  addEventListener('scroll',walk,{passive:true});addEventListener('resize',draw);
+  hero.complete?draw():hero.addEventListener('load',draw);
+})();
+</script>
+<footer class="foot"><div class="wrap">
+<a href="#top">Pssto</a>
+<a href="privacy.html">Privacy</a>
+<a href="delete.html">Delete my account</a>
+<a href="mailto:heypssto@gmail.com">heypssto@gmail.com</a>
+<span class="last">Made by a student, for students.</span>
+</div></footer>
+</body>
+</html>
