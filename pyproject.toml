@@ -1,0 +1,25 @@
+[project]
+name = "pssto"
+version = "0.13.0"
+description = "Pssto"
+requires-python = ">=3.10"
+dependencies = ["flet==1.2.1", "flet-notifications==1.2.1", "httpx"]
+
+[tool.flet]
+org = "com.heypssto"
+product = "Pssto"
+
+[tool.flet.app]
+exclude = [".github", "tests", "my_plan.json", "session.json", "last_email.txt", "supabase.sql", "README.md", "android_res", "flet-template.zip", "make_key.py"]
+
+[tool.flet.android]
+res_dir = "android_res"  # the small white Psst next to the clock
+target_sdk_version = 36  # Android 16. Google Play asks for this one or newer
+
+[tool.flet.web_auth]
+callback_scheme = true  # Google brings people back to com.heypssto.pssto.auth
+
+# Flet 1.2.1's own template has a broken comment that stops the Android build
+# when Google sign-in is on. This is the same template with that comment fixed.
+[tool.flet.template]
+url = "flet-template.zip"
